@@ -977,6 +977,17 @@ const U_KOUPALISTE = new Question("Co je tohle za uliceju v Hulvácích?",
 );
 TO_BE_ITERATED.push(U_KOUPALISTE);
 
+// 26.11.2026 - part of Fullization
+// I
+// V
+
+const PODEBRADOVA = new Question("Co je tohle za dlouou ulici v Ostravě?",
+    "images/podebradova.png", [
+        "poděbradova", "podebradova"
+    ]
+);
+TO_BE_ITERATED.push(PODEBRADOVA);
+
 //----------------------------------------------
 
 preloadImages();
@@ -1115,7 +1126,8 @@ Verze 1.8 "Epiphany" - čtvrtek 19.11.2026
         - v předchozích verzích jsem používal document.querySelector a html classy, nyní od teď používám html idečka a document.getElementById
 `;
 
-const VERSION_1_9: string = `
+const VERSION_1_9: string = BUNCH_OF_DASHES + `
+
 Verze 1.9 "Nearbeing" - úterý 24.11.2026
 
     - VÝROČÍ JEDEN MĚSÍC!
@@ -1146,7 +1158,17 @@ Verze 1.9 "Nearbeing" - úterý 24.11.2026
             - zbrusu nové topicy (jen já tam su): orlova, petrvald, rychvald
 `;
 
+const VERSION_1_10: string = `
+Verze 1.10 "Fullization" - neděle 6.12.2026
+    - vývoj začal úterý 25.11.2026
+
+    - Novinky:
+        - Přidal jsem konečně ulici Poděbradova (jsem na ni kompletně zapomněl)
+        - Přidal jsem UPDATELOG.md pro lepší kopírování obsahu
+`;
+
 const LOG: string =
+    VERSION_1_10 + "\n" +
     VERSION_1_9 + "\n" +
     VERSION_1_8 + "\n" + 
     VERSION_1_7 + "\n" + 

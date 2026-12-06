@@ -680,6 +680,13 @@ const U_KOUPALISTE = new Question("Co je tohle za uliceju v Hulvácích?", "imag
     "u koupaliště", "u koupaliste", "u koupalište", "u koupalistě"
 ]);
 TO_BE_ITERATED.push(U_KOUPALISTE);
+// 26.11.2026 - part of Fullization
+// I
+// V
+const PODEBRADOVA = new Question("Co je tohle za dlouou ulici v Ostravě?", "images/podebradova.png", [
+    "poděbradova", "podebradova"
+]);
+TO_BE_ITERATED.push(PODEBRADOVA);
 //----------------------------------------------
 preloadImages();
 const maxScore = TO_BE_ITERATED.length;
@@ -802,7 +809,8 @@ Verze 1.8 "Epiphany" - čtvrtek 19.11.2026
     - Změny:
         - v předchozích verzích jsem používal document.querySelector a html classy, nyní od teď používám html idečka a document.getElementById
 `;
-const VERSION_1_9 = `
+const VERSION_1_9 = BUNCH_OF_DASHES + `
+
 Verze 1.9 "Nearbeing" - úterý 24.11.2026
 
     - VÝROČÍ JEDEN MĚSÍC!
@@ -832,7 +840,16 @@ Verze 1.9 "Nearbeing" - úterý 24.11.2026
             - quiz, quiz-app, quiz-game, quizapp, quiz-application, street, streets, ostrava
             - zbrusu nové topicy (jen já tam su): orlova, petrvald, rychvald
 `;
-const LOG = VERSION_1_9 + "\n" +
+const VERSION_1_10 = `
+Verze 1.10 "Fullization" - neděle 6.12.2026
+    - vývoj začal úterý 25.11.2026
+
+    - Novinky:
+        - Přidal jsem konečně ulici Poděbradova (jsem na ni kompletně zapomněl)
+        - Přidal jsem UPDATELOG.md pro lepší kopírování obsahu
+`;
+const LOG = VERSION_1_10 + "\n" +
+    VERSION_1_9 + "\n" +
     VERSION_1_8 + "\n" +
     VERSION_1_7 + "\n" +
     VERSION_1_6 + "\n" +
