@@ -1,12 +1,16 @@
 let score = 0;
 let currentQuestion;
 let currentQuestionOrdinal = 0;
+let currentSplashText = "";
+// main menu elements:
 const MAIN_MENU = document.getElementById("main-menu");
 const MAIN_MENU_TITLE = document.getElementById("main-menu-title");
 const MAIN_MENU_SUBTITLE = document.getElementById("main-menu-subtitle");
+const NOTE = document.getElementById("note");
 const START_BUTTON = document.getElementById("start-button");
 const CHANGE_COLORSCHEME_BUTTON = document.getElementById("change-colorscheme-button");
 const CHANGELOG_BUTTON = document.getElementById("changelog-button");
+// colorscheme menu elements:
 const COLORSCHEME_SETTINGS = document.getElementById("colorscheme-settings");
 const GO_BACK_BUTTON = document.getElementById("go-back-button");
 const CHANGE_TO_TRICOLOR_BUTTON = document.getElementById("change-to-tricolor-button");
@@ -15,9 +19,11 @@ const CHANGE_TO_LIGHT_BUTTON = document.getElementById("change-to-light-button")
 const CHANGE_TO_DARK_BUTTON = document.getElementById("change-to-dark-button");
 const CHANGE_TO_BLUD_BUTTON = document.getElementById("change-to-blud-button");
 const CHANGE_TO_BREVIPARTYON_BUTTON = document.getElementById("change-to-brevipartyon-button");
+// changelog menu elements:
 const CHANGELOG = document.getElementById("changelog");
 const GO_TO_MAIN_MENU_BUTTON = document.getElementById("go-to-menu-button");
 const UPDATELOG_TEXT = document.getElementById("updatelog-text");
+// game menu elements:
 const QUESTION = document.getElementById("question");
 const HEADER = document.getElementById("header");
 const TEXT = document.getElementById("text");
@@ -28,6 +34,7 @@ const FOOTER = document.getElementById("footer");
 const INPUT = document.getElementById("input");
 const SUBMIT_BUTTON = document.getElementById("submit-button");
 const DISPATCHER16 = document.getElementById("dispatcher16");
+// end results menu elements:
 const END_RESULTS = document.getElementById("end-results");
 const RESULTEXT = document.getElementById("result");
 const SCORE_ACQUIRED = document.getElementById("score-acquired");
@@ -636,11 +643,11 @@ const U_VODOJEMU_OSTRAVA = new Question("Co je tohle za uliceju v Ostravě?", "i
     "u vodojmemu", "u vodojemu"
 ]);
 TO_BE_ITERATED.push(U_VODOJEMU_OSTRAVA);
-const V_ZATISI = new Question("Co je tohle za uliceju v Mariánských Horách?", "images/v_zatisi.png", [
+const V_ZATISI_OSTRAVA = new Question("Co je tohle za uliceju v Mariánských Horách?", "images/v_zatisi_ostrava.png", [
     "v zátiší", "v zatisi", "v zátiši", "v zátisí", "v zátisi",
     "v zatiší", "v zatiši", "v zátisí"
 ]);
-TO_BE_ITERATED.push(V_ZATISI);
+TO_BE_ITERATED.push(V_ZATISI_OSTRAVA);
 // 23. 11. 2026
 // I
 // V
@@ -687,6 +694,24 @@ const PODEBRADOVA = new Question("Co je tohle za dlouou ulici v Ostravě?", "ima
     "poděbradova", "podebradova"
 ]);
 TO_BE_ITERATED.push(PODEBRADOVA);
+// 6.12.2026 - 1.11 ?????
+// I
+// V
+const MLADEZNICKA = new Question("Ulícium v Havířově?", "images/mladeznicka.png", ["mladeznicka", "mladeznická", "mladežnická", "mládeznicka", "mládežnicka", "mládežnická"]);
+TO_BE_ITERATED.push(MLADEZNICKA);
+const KRAJNI = new Question("Mikro ulice v Havířově?", "images/krajni.png", ["krajni", "krajní"]);
+TO_BE_ITERATED.push(KRAJNI);
+const SLUNECNA = new Question("Mili ulice v Havířově?", "images/slunecna.png", ["slunečná", "slunecna", "slunečna", "slunecná"]);
+TO_BE_ITERATED.push(SLUNECNA);
+const JILOVA = new Question("Mini ulice v Havířově?", "images/jilova.png", ["jílová", "jilova", "jílova", "jilová"]);
+TO_BE_ITERATED.push(JILOVA);
+const U_HAJENKY = new Question("Úlovice v Havířově?", "images/u_hajenky.png", ["u hájenky", "u hajenky"]);
+TO_BE_ITERATED.push(U_HAJENKY);
+const V_ZATISI_HAVIROV = new Question("Ulce v Havířově?", "images/v_zatisi_havirov.png", [
+    "v zátiší", "v zatisi", "v zátiši", "v zátisí", "v zátisi",
+    "v zatiší", "v zatiši", "v zátisí"
+]);
+TO_BE_ITERATED.push(V_ZATISI_HAVIROV);
 //----------------------------------------------
 preloadImages();
 const maxScore = TO_BE_ITERATED.length;
@@ -695,119 +720,32 @@ console.log("Max score constant: " + maxScore);
 const ITERATED = [];
 //***********************************************************/
 const BUNCH_OF_DASHES = "-------------------------------------------------------------------------------------------------------";
-const VERSION_1_0 = BUNCH_OF_DASHES + `
-
-Verze 1.0 "Release" - sobota 24.10.2026
-    - vývoj začal pondělí 19.10.2026
-    - 63 ulic - ve všech jsem byl anebo je znám
-    - Grafické schémata trikolóra, triumvirát, světlo, temno
-    - Prostor na chyby = jiné platné zápisy a malé gramatické chyby se počítají
-` + BUNCH_OF_DASHES;
-const VERSION_1_1 = BUNCH_OF_DASHES + `
-
-Verze 1.1 "Hotfix" - neděle 25.10.2026
-    - vývoj začal a skončil 25.10.2026
-    - oprava obrázkové latence:
-        - ve verzi 1.0 se obrázky načetly v moment co byly potřeba, což způsobilo drtivou latenci
-        - nyní se obrázky načtou hned co se otevře stránka
-    - přidal jsem html head title "Azurulice (Azurové Ulice)" (v Releasu jsem to zapomněl změnit)
-`;
-const VERSION_1_2 = BUNCH_OF_DASHES + `
-
-Verze 1.2 "Tweak" - pondělí 26.10.2026
-    - vývoj začal 25.10.2026 a skončil 26.10.2026
-    - Změnil jsem otázku o Edenu z "Co je tohle za ulici v Rychvaldě?" na "Co je tohle za mikro ulici v Rychvaldě?"
-    - Přidal jsem 3 nové ulice, které zas tak moc dobře neznám, ale teď si je určitě budu stopro pamatovat:
-        1. Krátká (Orlová-Lutyně)
-        2. Eldorádo (Rychvald)
-        3. U Džungle (Rychvald)
-`;
-const VERSION_1_3 = BUNCH_OF_DASHES + `
-
-Verze 1.3 "Minor" - středa 28.10.2026 svátek
-    - vývoj začal a skončil 28.10.2026
-    - Přidal jsem tuto hru na itch.io (https://lutynius.itch.io/azurulice):
-        - v minulých verzí neměl html body a end-results dané pozadí, a tak se v itch.io načetly černě, což způsobilo, že nešlo text přečíst
-        - přidal jsem html body a end-results bílé pozadí
-    - Spravil jsem stackování schémat:
-        - v minulých verzí jste mohli např. nastavit světlé a černé schéma a to způsobilo že text měl stejnou barvu jako pozadí a nešlo text přečíst
-        - nyní nemůžete stackovat barevná schémata
-`;
-const VERSION_1_4 = BUNCH_OF_DASHES + `
-
-Verze 1.4 "Four" - čtvrtek 29.10.2026
-    - vývoj začal pouze v tento čtvrtek
-    - Přidal jsem 4 nové ulice:
-        1. Krmelínská v Ostravě
-        2. Těšínská v Ostravě
-        3. Ostravská v Petřvaldě
-        4. Zahradní v Orlové
-    - Vydesignoval jsem tento update log
-        - nyní jsou mezi popisy verzí přidané čárky '----', aby to tu bylo čitelnější
-`;
-const VERSION_1_5 = BUNCH_OF_DASHES + `
-
-Verze 1.5 "Blood Five" - úterý 3.11.2026
-    - vývoj začal pouze v toto úterý
-    - Přidal jsem nové barevné schéma "Blud"
-        - původně je z Namestys 1.2
-        - obsahuje tři barvy:
-            1. Cornflower blue
-            2. Dodger blue
-            3. Royal blue
-        - jsou to HTML/CSS barvy btw
-    - Přidal jsem 5 nových ulic:
-        1. Suchardova v Ostravě
-        2. Mánesova taky v Ostravě
-        3. Myslbekova v le Ostravě
-        4. Škrétova v Leostravě
-        5. Vítězná ve Stravě
-    - :)
-`;
-const VERSION_1_6 = BUNCH_OF_DASHES + `
-
-Verze 1.6 "Amen In Here" - sobota 7.11.2026
-    - vývoj 6.11. ve škole a doma a 7.11. doma
-    - název updatu jelikož poslouchám anti-nightcore gospel of dismay od dagames
-    - Přidal jsem o2(pět) ulice:
-        1. Karla Dvořáčka - 5. etapa v Lutyni
-        2. Dětmarovická - 5. etapa v Lutyni
-
-        3. Svornosti - Ostrava-Zábřeh
-        4. Čujkovova - Ostrava-Sábřeh
-        5. Svazácká - Ostrava-Yábřeh
-
-        - a tím pádem jsem i zatajil ty názvy v jiných obrázcích
-
-    - Čendžnul jsem čendžlog:
-        - Přidal jsem mezery mezi '----' a samotným textem, aby to bylo čitelnější
-
-    "can i get an amen in here? you see the magic of art, it would tear you apart if you knew!"
-    "he had bigger plans for the band, by demand we came back to this darkened cell"
-`;
-const VERSION_1_7 = BUNCH_OF_DASHES + `
-
-Verze 1.7 "Question Mark" - pátek 13. (11.) 2026
-    - Název verze, jelikož jsem tam měl "???" jako placeholder
-    - Přidal jsem 2 ostravské ulice:
-        - 30.dubna (centrum)
-        - Podzámčí (důl zárubek)
-
-    - 4endžnul jsem čendžlog:
-        - u 1.5 jsem přidal odrážku "- původně je z Namestys 1.2", aby si někdo nemyslel, že Blud je původem vodcuť, Namestys si taky zaslouží lásku <3
-
-    - Rozšířil jsem barevná schémata na hlavní menu:
-        - v předchozích verzích platila schémata pouze na herní menu, nyní designují i hlavní menu
-`;
-const VERSION_1_8 = BUNCH_OF_DASHES + `
-
-Verze 1.8 "Epiphany" - čtvrtek 19.11.2026
+const VERSION_1_11 = `
+Verze 1.11 "Hearts"
+    - vývoj začal na konci listopadu 2026
     - Novinky:
-        - Přidal jsem 2 nové ulice
-            - V zátiší
-            - U vodojemu
+        - Přidal jsem šest havířovských ulice, a to:
+            - Mládežnická
+            - Krajní
+            - Slunečná
+            - Jílová
+            - U Hájenky
+            - V Zátiší
+        - Přidal jsem uvítací hlášky
+            - přepracoval jsem "1 MĚSÍC!" text na náhodnou uvítací hlášku
     - Změny:
-        - v předchozích verzích jsem používal document.querySelector a html classy, nyní od teď používám html idečka a document.getElementById
+        - Upravil jsem typescript tak, aby nahoře byly texty nejnovější verze a dole ty nejstarší
+            - V předchozích verzích to bylo otravné pořád jít myškou nahoru 
+    - 100 ULIC!
+`;
+const VERSION_1_10 = BUNCH_OF_DASHES + `
+
+Verze 1.10 "Fullization" - neděle 6.12.2026
+    - vývoj začal úterý 25.11.2026
+
+    - Novinky:
+        - Přidal jsem konečně ulici Poděbradova (jsem na ni kompletně zapomněl)
+        - Přidal jsem UPDATELOG.md pro lepší kopírování obsahu
 `;
 const VERSION_1_9 = BUNCH_OF_DASHES + `
 
@@ -840,15 +778,122 @@ Verze 1.9 "Nearbeing" - úterý 24.11.2026
             - quiz, quiz-app, quiz-game, quizapp, quiz-application, street, streets, ostrava
             - zbrusu nové topicy (jen já tam su): orlova, petrvald, rychvald
 `;
-const VERSION_1_10 = `
-Verze 1.10 "Fullization" - neděle 6.12.2026
-    - vývoj začal úterý 25.11.2026
+const VERSION_1_8 = BUNCH_OF_DASHES + `
 
+Verze 1.8 "Epiphany" - čtvrtek 19.11.2026
     - Novinky:
-        - Přidal jsem konečně ulici Poděbradova (jsem na ni kompletně zapomněl)
-        - Přidal jsem UPDATELOG.md pro lepší kopírování obsahu
+        - Přidal jsem 2 nové ulice
+            - V zátiší
+            - U vodojemu
+    - Změny:
+        - v předchozích verzích jsem používal document.querySelector a html classy, nyní od teď používám html idečka a document.getElementById
 `;
-const LOG = VERSION_1_10 + "\n" +
+const VERSION_1_7 = BUNCH_OF_DASHES + `
+
+Verze 1.7 "Question Mark" - pátek 13. (11.) 2026
+    - Název verze, jelikož jsem tam měl "???" jako placeholder
+    - Přidal jsem 2 ostravské ulice:
+        - 30.dubna (centrum)
+        - Podzámčí (důl zárubek)
+
+    - 4endžnul jsem čendžlog:
+        - u 1.5 jsem přidal odrážku "- původně je z Namestys 1.2", aby si někdo nemyslel, že Blud je původem vodcuť, Namestys si taky zaslouží lásku <3
+
+    - Rozšířil jsem barevná schémata na hlavní menu:
+        - v předchozích verzích platila schémata pouze na herní menu, nyní designují i hlavní menu
+`;
+const VERSION_1_6 = BUNCH_OF_DASHES + `
+
+Verze 1.6 "Amen In Here" - sobota 7.11.2026
+    - vývoj 6.11. ve škole a doma a 7.11. doma
+    - název updatu jelikož poslouchám anti-nightcore gospel of dismay od dagames
+    - Přidal jsem o2(pět) ulice:
+        1. Karla Dvořáčka - 5. etapa v Lutyni
+        2. Dětmarovická - 5. etapa v Lutyni
+
+        3. Svornosti - Ostrava-Zábřeh
+        4. Čujkovova - Ostrava-Sábřeh
+        5. Svazácká - Ostrava-Yábřeh
+
+        - a tím pádem jsem i zatajil ty názvy v jiných obrázcích
+
+    - Čendžnul jsem čendžlog:
+        - Přidal jsem mezery mezi '----' a samotným textem, aby to bylo čitelnější
+
+    "can i get an amen in here? you see the magic of art, it would tear you apart if you knew!"
+    "he had bigger plans for the band, by demand we came back to this darkened cell"
+`;
+const VERSION_1_5 = BUNCH_OF_DASHES + `
+
+Verze 1.5 "Blood Five" - úterý 3.11.2026
+    - vývoj začal pouze v toto úterý
+    - Přidal jsem nové barevné schéma "Blud"
+        - původně je z Namestys 1.2
+        - obsahuje tři barvy:
+            1. Cornflower blue
+            2. Dodger blue
+            3. Royal blue
+        - jsou to HTML/CSS barvy btw
+    - Přidal jsem 5 nových ulic:
+        1. Suchardova v Ostravě
+        2. Mánesova taky v Ostravě
+        3. Myslbekova v le Ostravě
+        4. Škrétova v Leostravě
+        5. Vítězná ve Stravě
+    - :)
+`;
+const VERSION_1_4 = BUNCH_OF_DASHES + `
+
+Verze 1.4 "Four" - čtvrtek 29.10.2026
+    - vývoj začal pouze v tento čtvrtek
+    - Přidal jsem 4 nové ulice:
+        1. Krmelínská v Ostravě
+        2. Těšínská v Ostravě
+        3. Ostravská v Petřvaldě
+        4. Zahradní v Orlové
+    - Vydesignoval jsem tento update log
+        - nyní jsou mezi popisy verzí přidané čárky '----', aby to tu bylo čitelnější
+`;
+const VERSION_1_3 = BUNCH_OF_DASHES + `
+
+Verze 1.3 "Minor" - středa 28.10.2026 svátek
+    - vývoj začal a skončil 28.10.2026
+    - Přidal jsem tuto hru na itch.io (https://lutynius.itch.io/azurulice):
+        - v minulých verzí neměl html body a end-results dané pozadí, a tak se v itch.io načetly černě, což způsobilo, že nešlo text přečíst
+        - přidal jsem html body a end-results bílé pozadí
+    - Spravil jsem stackování schémat:
+        - v minulých verzí jste mohli např. nastavit světlé a černé schéma a to způsobilo že text měl stejnou barvu jako pozadí a nešlo text přečíst
+        - nyní nemůžete stackovat barevná schémata
+`;
+const VERSION_1_2 = BUNCH_OF_DASHES + `
+
+Verze 1.2 "Tweak" - pondělí 26.10.2026
+    - vývoj začal 25.10.2026 a skončil 26.10.2026
+    - Změnil jsem otázku o Edenu z "Co je tohle za ulici v Rychvaldě?" na "Co je tohle za mikro ulici v Rychvaldě?"
+    - Přidal jsem 3 nové ulice, které zas tak moc dobře neznám, ale teď si je určitě budu stopro pamatovat:
+        1. Krátká (Orlová-Lutyně)
+        2. Eldorádo (Rychvald)
+        3. U Džungle (Rychvald)
+`;
+const VERSION_1_1 = BUNCH_OF_DASHES + `
+
+Verze 1.1 "Hotfix" - neděle 25.10.2026
+    - vývoj začal a skončil 25.10.2026
+    - oprava obrázkové latence:
+        - ve verzi 1.0 se obrázky načetly v moment co byly potřeba, což způsobilo drtivou latenci
+        - nyní se obrázky načtou hned co se otevře stránka
+    - přidal jsem html head title "Azurulice (Azurové Ulice)" (v Releasu jsem to zapomněl změnit)
+`;
+const VERSION_1_0 = BUNCH_OF_DASHES + `
+
+Verze 1.0 "Release" - sobota 24.10.2026
+    - vývoj začal pondělí 19.10.2026
+    - 63 ulic - ve všech jsem byl anebo je znám
+    - Grafické schémata trikolóra, triumvirát, světlo, temno
+    - Prostor na chyby = jiné platné zápisy a malé gramatické chyby se počítají
+` + BUNCH_OF_DASHES;
+const LOG = VERSION_1_11 + "\n" +
+    VERSION_1_10 + "\n" +
     VERSION_1_9 + "\n" +
     VERSION_1_8 + "\n" +
     VERSION_1_7 + "\n" +
@@ -860,4 +905,30 @@ const LOG = VERSION_1_10 + "\n" +
     VERSION_1_1 + "\n"
     + VERSION_1_0;
 UPDATELOG_TEXT.textContent = LOG;
+//***********************************************************/
+// SPLASH TEXTS (UVÍTACÍ HLÁŠKY)
+// I
+// V
+function pickRandomSplashText() {
+    console.log("Possible splash texts: " + SPLASH_TEXTS.size);
+    let roll = Math.floor(Math.random() * SPLASH_TEXTS.size);
+    console.log("Splash text picked at index: " + roll);
+    for (const text of SPLASH_TEXTS) {
+        console.log("Current text: " + text + " ; Roll: " + roll);
+        if (roll === 0) {
+            currentSplashText = text;
+            break;
+        }
+        else {
+            roll--;
+        }
+    }
+    NOTE.textContent = currentSplashText;
+}
+const SPLASH_TEXTS = new Set([
+    "Ahoj", "Čau", "Čus", "Čauky", "Zdravím", "Zdar", "Ahojky", "Ahojdá",
+    "Pozdravení", "Nazdar", "Na zdraví", "Dobrý den", "Hezký den", "Zdravíčko"
+]);
+pickRandomSplashText();
+console.log(currentSplashText);
 export {};

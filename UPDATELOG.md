@@ -1,3 +1,22 @@
+# Verze 1.11 "Hearts"
+- vývoj začal na konci listopadu 2026
+- Novinky:
+    - Přidal jsem šest havířovských ulice, a to:
+        - Mládežnická
+        - Krajní
+        - Slunečná
+        - Jílová
+        - U Hájenky
+        - V Zátiší
+    - Přidal jsem uvítací hlášky
+        - přepracoval jsem "1 MĚSÍC!" text na náhodnou uvítací hlášku
+- Změny:
+    - Upravil jsem typescript tak, aby nahoře byly texty nejnovější verze a dole ty nejstarší
+        - V předchozích verzích to bylo otravné pořád jít myškou nahoru 
+    - 100 ULIC!
+
+&emsp;
+
 # Verze 1.10 "Fullization"
 
 - neděle 6.12.2026
