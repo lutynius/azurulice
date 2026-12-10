@@ -1,4 +1,6 @@
 # Verze 1.11 "Hearts"
+
+- čtvrtek 10.12.2026
 - vývoj začal na konci listopadu 2026
 - Novinky:
     - Přidal jsem šest havířovských ulice, a to:
