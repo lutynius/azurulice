@@ -15,7 +15,7 @@
 - Změny:
     - Upravil jsem typescript tak, aby nahoře byly texty nejnovější verze a dole ty nejstarší
         - V předchozích verzích to bylo otravné pořád jít myškou nahoru 
-    - 100 ULIC!
+- 100 ULIC!
 
 &emsp;
 
