@@ -10,78 +10,108 @@
     <body>
 
         <div id="main-menu">
-            <H1 id="note">1 MĚSÍC!</H1>
+            <div id="main-menu-container">
+                <H1 id="note">1 MĚSÍC!</H1>
 
-            <h1 id="main-menu-title">Vítej v Azurulice! (Azurové ulice)</h1>
-            <h2 id="main-menu-subtitle">Kvíz na random ulice z Moravskoslezského kraje</h2>
-            <button id="start-button">Start</button>
-            <button id="change-colorscheme-button">Změnit barevné schéma</button>
-            <button id="changelog-button">Protokol změn</button>
+                <h1 id="main-menu-title">Vítej v Azurulice! (Azurové ulice)</h1>
+                <h2 id="main-menu-subtitle">Kvíz na random ulice z Moravskoslezského kraje</h2>
+                <button id="start-button">Start</button>
+                <button id="colorscheme-button">Změnit barevné schéma</button>
+                <button id="changelog-button">Protokol změn</button>
+            </div>
         </div>
 
         <div id="colorscheme-settings">
-            <button id="go-back-button">Zpět</button>
+            <button id="colorscheme-to-main-menu-button">Zpět</button>
             <section id="tricolor">
-                <div class="showcase-colors" id="tricolor-showcase-color-1"></div>
-                <div class="showcase-colors" id="tricolor-showcase-color-2"></div>
-                <div class="showcase-colors" id="tricolor-showcase-color-3"></div>
-                <h1>Trikolóra</h1>
-                <button id="change-to-tricolor-button">Změnit</button>
+                <div id="tricolor-color-1" class="showcase-colors"></div>
+                <div id="tricolor-color-2" class="showcase-colors"></div>
+                <div id="tricolor-color-3" class="showcase-colors"></div>
+                <h2 id="tricolor-title" class="colorscheme-title">Trikolóra</h2>
+                <button id="set-tricolor-button">Nastavit</button>
             </section>
             <section id="triumvirate">
-                <div class="showcase-colors" id="triumvirate-showcase-color-1"></div>
-                <div class="showcase-colors" id="triumvirate-showcase-color-2"></div>
-                <div class="showcase-colors" id="triumvirate-showcase-color-3"></div>
-                <h1>Triumvirát (Výchozí)</h1>
-                <button id="change-to-triumvirate-button">Změnit</button>
+                <div id="triumvirate-color-1" class="showcase-colors"></div>
+                <div id="triumvirate-color-2" class="showcase-colors"></div>
+                <div id="triumvirate-color-3" class="showcase-colors"></div>
+                <h2 id="triumvirate-title" class="colorscheme-title">Triumvirát (Výchozí)</h2>
+                <button id="set-triumvirate-button">Nastavit</button>
             </section>
             <section id="light">
-                <div class="showcase-colors" id="light-showcase-color-1"></div>
-                <div class="showcase-colors" id="light-showcase-color-2"></div>
-                <div class="showcase-colors" id="light-showcase-color-3"></div>
-                <h1>Světlo</h1>
-                <button id="change-to-light-button">Změnit</button>
+                <div id="light-color-1" class="showcase-colors"></div>
+                <div id="light-color-2" class="showcase-colors"></div>
+                <div id="light-color-3" class="showcase-colors"></div>
+                <h2 id="light-title" class="colorscheme-title">Světelno</h2>
+                <button id="set-light-button">Nastavit</button>
             </section>
             <section id="dark">
-                <div class="showcase-colors" id="dark-showcase-color-1"></div>
-                <div class="showcase-colors" id="dark-showcase-color-2"></div>
-                <div class="showcase-colors" id="dark-showcase-color-3"></div>
-                <h1>Temno</h1>
-                <button id="change-to-dark-button">Změnit</button>
+                <div id="dark-color-1" class="showcase-colors"></div>
+                <div id="dark-color-2" class="showcase-colors"></div>
+                <div id="dark-color-3" class="showcase-colors"></div>
+                <h2 id="dark-title" class="colorscheme-title">Temno</h2>
+                <button id="set-dark-button">Nastavit</button>
             </section>
             <section id="blud">
-                <div class="showcase-colors" id="blud-showcase-color-1"></div>
-                <div class="showcase-colors" id="blud-showcase-color-2"></div>
-                <div class="showcase-colors" id="blud-showcase-color-3"></div>
-                <h1>Blud</h1>
-                <button id="change-to-blud-button">Změnit</button>
+                <div id="blud-color-1" class="showcase-colors"></div>
+                <div id="blud-color-2" class="showcase-colors"></div>
+                <div id="blud-color-3" class="showcase-colors"></div>
+                <h2 id="blud-title" class="colorscheme-title">Blud</h2>
+                <button id="set-blud-button">Nastavit</button>
             </section>
             <section id="brevipartyon">
                 <div id="brevipartyon-color-1" class="showcase-colors"></div>
                 <div id="brevipartyon-color-2" class="showcase-colors"></div>
                 <div id="brevipartyon-color-3" class="showcase-colors"></div>
-                <h1>Brevipartyon</h1>
-                <button id="change-to-brevipartyon-button">Nastavit</button>
+                <h2 id="brevipartyon-title" class="colorscheme-title">Brevipartyon</h2>
+                <button id="set-brevipartyon-button">Nastavit</button>
+            </section>
+            <section id="follicupartyon">
+                <div id="follicupartyon-color-1" class="showcase-colors"></div>
+                <div id="follicupartyon-color-2" class="showcase-colors"></div>
+                <div id="follicupartyon-color-3" class="showcase-colors"></div>
+                <h2 id="follicupartyon-title" class="colorscheme-title">Folikupartyon</h2>
+                <button id="set-follicupartyon-button">Nastavit</button>
+            </section>
+            <section id="modernita">
+                <div id="modernita-color-1" class="showcase-colors"></div>
+                <div id="modernita-color-2" class="showcase-colors"></div>
+                <div id="modernita-color-3" class="showcase-colors"></div>
+                <h2 id="modernita-title" class="colorscheme-title">Modernita</h2>
+                <button id="set-modernita-button">Nastavit</button>
+            </section>
+            <section id="archeita">
+                <div id="archeita-color-1" class="showcase-colors"></div>
+                <div id="archeita-color-2" class="showcase-colors"></div>
+                <div id="archeita-color-3" class="showcase-colors"></div>
+                <h2 id="archeita-title" class="colorscheme-title">Archeita</h2>
+                <button id="set-archeita-button">Nastavit</button>
+            </section>
+            <section id="teatria">
+                <div id="teatria-color-1" class="showcase-colors"></div>
+                <div id="teatria-color-2" class="showcase-colors"></div>
+                <div id="teatria-color-3" class="showcase-colors"></div>
+                <h2 id="teatria-title" class="colorscheme-title">Čajotria</h2>
+                <button id="set-teatria-button">Nastavit</button>
             </section>
         </div>
 
         <div id="changelog">
-            <button id="go-to-menu-button">Zpět</button>
+            <button id="changelog-to-main-menu-button">Zpět</button>
             <div id="updatelog">
                 <p id="updatelog-text"></p>
             </div>
         </div>
 
-        <div id="question">
+        <div id="game-menu">
             <header id="header">
-                <h1 id="text">Texten</h1>
-                <p id="copyright_header">Zdroj map: mapy.com</p>
+                <h1 id="question-text">Texten</h1>
+                <p id="copyright">Zdroj map: mapy.com</p>
             </header>
             <main id="main">
-                <img id="image" src="images/okruzni.png" alt="Obrázek nějaké české ulice z webové stránky mapy.com - Konkrétní ulice se neví, jelikož tohle je kvíz a tenhle obrázek se frekventně mění">
+                <img id="question-image" src="images/okruzni.png" alt="Obrázek nějaké české ulice z webové stránky mapy.com - Konkrétní ulice se neví, jelikož tohle je kvíz a tenhle obrázek se frekventně mění">
             </main>
             <footer id="footer">
-                <input id="input" type="text">
+                <input id="question-input" type="text">
                 <button id="submit-button" type="submit">Submit</button>
                 <img id="dispatcher16" src="images/dispatcher16.png" alt="Obrázek poflaxanském Robotovi co potlačuje svůj hněv proti Markovi. Tenhle obrázek je zobrazen pouze při ulicích Adamusova v Orlové a Na Olmovci, jinak je tenhle obrázek zakryt.">
             </footer>

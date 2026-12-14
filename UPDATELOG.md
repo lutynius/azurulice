@@ -1,3 +1,27 @@
+# Verze 1.12 "Kolonie"
+
+- pondělí 14.12.2026
+- vývoj začal 2.12.2026
+
+### Novinky:
+- Přidal jsem 2 ulice ze staré Orlové:
+    - V Zimném dole
+    - K Holotovci
+- Přidal jsem barevná schémata:
+    - Folikupartyon (Namestys 1.6)
+    - Modernita, Archeita, Čajotria (Parkosad 1.5)
+
+### Změny:
+- Přidal jsem 15 uvítacích hlášek. V předchozí verzi jich bylo jen 14, nyní jich je 29!
+- Seznam nových hlášek:
+    - V Zimném dole; K Holotovci; Orlová; Stará Orlová;    Orlová-Město; 
+    Město; Staré Město; Orlová,Město,škola; Balaton; Zimný důl; 
+    Orlová,Město,Zimný důl; smuteční síň; Orlová,Město,hřbitov;
+    Orlová,Město,smuteční síň; Orlová,Město,kolonie 
+- Přepracoval jsem celý layout v nastavení barevných schémat
+
+&emsp;
+
 # Verze 1.11 "Hearts"
 
 - čtvrtek 10.12.2026

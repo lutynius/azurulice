@@ -2,61 +2,79 @@ let score = 0;
 let currentQuestion;
 let currentQuestionOrdinal = 0;
 let currentSplashText = "";
-// main menu elements:
 const MAIN_MENU = document.getElementById("main-menu");
+const MAIN_MENU_CONTAINER = document.getElementById("main-menu-container");
+const NOTE = document.getElementById("note");
 const MAIN_MENU_TITLE = document.getElementById("main-menu-title");
 const MAIN_MENU_SUBTITLE = document.getElementById("main-menu-subtitle");
-const NOTE = document.getElementById("note");
 const START_BUTTON = document.getElementById("start-button");
-const CHANGE_COLORSCHEME_BUTTON = document.getElementById("change-colorscheme-button");
+const COLORSCHEME_BUTTON = document.getElementById("colorscheme-button");
 const CHANGELOG_BUTTON = document.getElementById("changelog-button");
-// colorscheme menu elements:
 const COLORSCHEME_SETTINGS = document.getElementById("colorscheme-settings");
-const GO_BACK_BUTTON = document.getElementById("go-back-button");
-const CHANGE_TO_TRICOLOR_BUTTON = document.getElementById("change-to-tricolor-button");
-const CHANGE_TO_TRIUMVIRATE_BUTTON = document.getElementById("change-to-triumvirate-button");
-const CHANGE_TO_LIGHT_BUTTON = document.getElementById("change-to-light-button");
-const CHANGE_TO_DARK_BUTTON = document.getElementById("change-to-dark-button");
-const CHANGE_TO_BLUD_BUTTON = document.getElementById("change-to-blud-button");
-const CHANGE_TO_BREVIPARTYON_BUTTON = document.getElementById("change-to-brevipartyon-button");
-// changelog menu elements:
+const SET_TRICOLOR_BUTTON = document.getElementById("set-tricolor-button");
+const SET_TRIUMVIRATE_BUTTON = document.getElementById("set-triumvirate-button");
+const SET_LIGHT_BUTTON = document.getElementById("set-light-button");
+const SET_DARK_BUTTON = document.getElementById("set-dark-button");
+const SET_BLUD_BUTTON = document.getElementById("set-blud-button");
+const SET_BREVIPARTYON_BUTTON = document.getElementById("set-brevipartyon-button");
+const SET_FOLLICUPARTYON_BUTTON = document.getElementById("set-follicupartyon-button");
+const SET_MODERNITA_BUTTON = document.getElementById("set-modernita-button");
+const SET_ARCHEITA_BUTTON = document.getElementById("set-archeita-button");
+const SET_TEATRIA_BUTTON = document.getElementById("set-teatria-button");
+const COLORSCHEME_TITLES = document.querySelectorAll(".colorscheme-titles");
+const COLORSCHEME_TO_MAIN_MENU_BUTTON = document.getElementById("colorscheme-to-main-menu-button");
+const TRICOLOR_TITLE = document.getElementById("tricolor-title");
+const TRIUMVIRATE_TITLE = document.getElementById("triumvirate-title");
+const LIGHT_TITLE = document.getElementById("light-title");
+const DARK_TITLE = document.getElementById("dark-title");
+const BLUD_TITLE = document.getElementById("blud-title");
+const BREVIPARTYON_TITLE = document.getElementById("brevipartyon-title");
+const FOLLICUPARTYON_TITLE = document.getElementById("follicupartyon-title");
+const MODERNITA_TITLE = document.getElementById("modernita-title");
+const ARCHEITA_TITLE = document.getElementById("archeita-title");
+const TEATRIA_TITLE = document.getElementById("teatria-title");
 const CHANGELOG = document.getElementById("changelog");
-const GO_TO_MAIN_MENU_BUTTON = document.getElementById("go-to-menu-button");
 const UPDATELOG_TEXT = document.getElementById("updatelog-text");
-// game menu elements:
-const QUESTION = document.getElementById("question");
+const CHANGELOG_TO_MAIN_MENU_BUTTON = document.getElementById("changelog-to-main-menu-button");
+const GAME_MENU = document.getElementById("game-menu");
 const HEADER = document.getElementById("header");
-const TEXT = document.getElementById("text");
-const COPYRIGHT_HEADER = document.getElementById("copyright_header");
+const QUESTION_TEXT = document.getElementById("question-text");
+const COPYRIGHT = document.getElementById("copyright");
 const MAIN = document.getElementById("main");
-const IMAGE = document.getElementById("image");
+const QUESTION_IMAGE = document.getElementById("question-image");
 const FOOTER = document.getElementById("footer");
-const INPUT = document.getElementById("input");
+const QUESTION_INPUT = document.getElementById("question-input");
 const SUBMIT_BUTTON = document.getElementById("submit-button");
-const DISPATCHER16 = document.getElementById("dispatcher16");
-// end results menu elements:
 const END_RESULTS = document.getElementById("end-results");
-const RESULTEXT = document.getElementById("result");
+const END_TITLE = document.getElementById("end-title");
+const END_SUBTITLE = document.getElementById("end-subtitle");
+const END_LETITLE = document.getElementById("end-letitle");
+const SCORE = document.getElementById("score");
 const SCORE_ACQUIRED = document.getElementById("score-acquired");
 const SCORE_MAXIMUM = document.getElementById("score-maximum");
 const PERCENTAGE = document.getElementById("percentage");
+const PERCENT = document.getElementById("percent");
 console.log(MAIN_MENU);
 START_BUTTON.addEventListener("click", startGame);
-CHANGE_COLORSCHEME_BUTTON.addEventListener("click", displayColorSchemeSettings);
-GO_BACK_BUTTON.addEventListener("click", goBackToStartMenu);
+COLORSCHEME_BUTTON.addEventListener("click", displayColorSchemeSettings);
 CHANGELOG_BUTTON.addEventListener("click", displayChangelog);
-GO_TO_MAIN_MENU_BUTTON.addEventListener("click", goBackToStartMenu);
-CHANGE_TO_TRICOLOR_BUTTON.addEventListener("click", setColorSchemeToTricolor);
-CHANGE_TO_TRIUMVIRATE_BUTTON.addEventListener("click", setColorSchemeToTriumvirate);
-CHANGE_TO_LIGHT_BUTTON.addEventListener("click", setColorSchemeToLight);
-CHANGE_TO_DARK_BUTTON.addEventListener("click", setColorSchemeToDark);
-CHANGE_TO_BLUD_BUTTON.addEventListener("click", setColorSchemeToBlud);
-CHANGE_TO_BREVIPARTYON_BUTTON.addEventListener("click", setColorSchemeToBrevipartyon);
+COLORSCHEME_TO_MAIN_MENU_BUTTON.addEventListener("click", backToMainMenu);
+CHANGELOG_TO_MAIN_MENU_BUTTON.addEventListener("click", backToMainMenu);
+SET_TRICOLOR_BUTTON.addEventListener("click", () => setColorScheme("tricolor"));
+SET_TRIUMVIRATE_BUTTON.addEventListener("click", () => setColorScheme("triumvirate"));
+SET_LIGHT_BUTTON.addEventListener("click", () => setColorScheme("light"));
+SET_DARK_BUTTON.addEventListener("click", () => setColorScheme("dark"));
+SET_BLUD_BUTTON.addEventListener("click", () => setColorScheme("blud"));
+SET_BREVIPARTYON_BUTTON.addEventListener("click", () => setColorScheme("brevipartyon"));
+SET_FOLLICUPARTYON_BUTTON.addEventListener("click", () => setColorScheme("follicupartyon"));
+SET_MODERNITA_BUTTON.addEventListener("click", () => setColorScheme("modernita"));
+SET_ARCHEITA_BUTTON.addEventListener("click", () => setColorScheme("archeita"));
+SET_TEATRIA_BUTTON.addEventListener("click", () => setColorScheme("teatria"));
 SUBMIT_BUTTON.addEventListener("click", submitAnswer);
 function startGame() {
     MAIN_MENU.style.display = "none";
-    QUESTION.style.display = "flex";
-    displayQuestion(pickRandomUliceThatIsYetToBeIterated());
+    GAME_MENU.style.display = "flex";
+    displayQuestion(pickRandomStreetThatIsYetToBeIterated());
 }
 function displayColorSchemeSettings() {
     MAIN_MENU.style.display = "none";
@@ -66,106 +84,53 @@ function displayChangelog() {
     MAIN_MENU.style.display = "none";
     CHANGELOG.style.display = "flex";
 }
-function goBackToStartMenu() {
-    COLORSCHEME_SETTINGS.style.display = "none";
+function backToMainMenu() {
     CHANGELOG.style.display = "none";
+    COLORSCHEME_SETTINGS.style.display = "none";
     MAIN_MENU.style.display = "flex";
 }
-function setColorSchemeToTricolor() {
-    if (MAIN_MENU && MAIN_MENU_SUBTITLE && MAIN_MENU_TITLE &&
-        HEADER && MAIN && FOOTER && TEXT && COPYRIGHT_HEADER) {
-        MAIN_MENU.style.backgroundColor = "white";
-        MAIN_MENU_TITLE.style.color = "black";
-        MAIN_MENU_SUBTITLE.style.color = "black";
-        TEXT.style.color = "black";
-        COPYRIGHT_HEADER.style.color = "black";
-        HEADER.style.backgroundColor = "red";
-        MAIN.style.backgroundColor = "limegreen";
-        FOOTER.style.backgroundColor = "blue";
+function pickRandomStreetThatIsYetToBeIterated() {
+    if (TO_BE_ITERATED.length <= 0) {
+        finishQuiz();
     }
-    else {
-        console.log("ERROR: Question's header, main, footer, and text apparently do not exist.");
+    let roll = Math.floor(Math.random() * TO_BE_ITERATED.length);
+    currentQuestion = TO_BE_ITERATED[roll];
+    currentQuestionOrdinal += 1;
+    TO_BE_ITERATED.splice(roll, 1);
+    return currentQuestion;
+}
+function displayQuestion(question) {
+    if (question && QUESTION_TEXT && QUESTION_IMAGE && SUBMIT_BUTTON) {
+        QUESTION_TEXT.textContent = currentQuestionOrdinal + ". " + question.text;
+        if (!question.imagePath) {
+            QUESTION_TEXT.textContent = "ERROR: Could not load the image. The current question's imagepath is probably null or undefined.";
+        }
+        else {
+            QUESTION_IMAGE.src = question.imagePath;
+        }
     }
 }
-function setColorSchemeToTriumvirate() {
-    if (MAIN_MENU && MAIN_MENU_TITLE && MAIN_MENU_SUBTITLE &&
-        HEADER && MAIN && FOOTER && TEXT && COPYRIGHT_HEADER) {
-        MAIN_MENU.style.backgroundColor = "antiquewhite";
-        MAIN_MENU_TITLE.style.color = "black";
-        MAIN_MENU_SUBTITLE.style.color = "black";
-        TEXT.style.color = "black";
-        COPYRIGHT_HEADER.style.color = "black";
-        HEADER.style.backgroundColor = "antiquewhite";
-        MAIN.style.backgroundColor = "bisque";
-        FOOTER.style.backgroundColor = "wheat";
+function submitAnswer() {
+    if (currentQuestion.answers.includes(QUESTION_INPUT.value.toLowerCase())) {
+        SUBMIT_BUTTON.style.background = "green";
+        score += 1;
+        console.log("Good job! Correct answer! Score plus one! Current score: " + score);
+        ITERATED.push(currentQuestion);
+        displayQuestion(pickRandomStreetThatIsYetToBeIterated());
     }
     else {
-        console.log("ERROR: Question's header, main, footer, and text apparently do not exist.");
+        SUBMIT_BUTTON.style.background = "red";
+        console.log("Wrong! Incorrect answer! No new score added! Current score: " + score);
+        ITERATED.push(currentQuestion);
+        displayQuestion(pickRandomStreetThatIsYetToBeIterated());
     }
 }
-function setColorSchemeToLight() {
-    if (MAIN_MENU && MAIN_MENU_TITLE && MAIN_MENU_SUBTITLE &&
-        HEADER && MAIN && FOOTER && TEXT && COPYRIGHT_HEADER) {
-        MAIN_MENU.style.backgroundColor = "white";
-        MAIN_MENU_TITLE.style.color = "black";
-        MAIN_MENU_SUBTITLE.style.color = "black";
-        TEXT.style.color = "black";
-        COPYRIGHT_HEADER.style.color = "black";
-        HEADER.style.backgroundColor = "whitesmoke";
-        MAIN.style.backgroundColor = "white";
-        FOOTER.style.backgroundColor = "whitesmoke";
-    }
-    else {
-        console.log("ERROR: Question's header, main, footer, and text apparently do not exist.");
-    }
-}
-function setColorSchemeToDark() {
-    if (MAIN_MENU && MAIN_MENU_TITLE && MAIN_MENU_SUBTITLE &&
-        HEADER && MAIN && FOOTER && TEXT && COPYRIGHT_HEADER) {
-        MAIN_MENU.style.backgroundColor = "black";
-        MAIN_MENU_TITLE.style.color = "white";
-        MAIN_MENU_SUBTITLE.style.color = "white";
-        TEXT.style.color = "white";
-        COPYRIGHT_HEADER.style.color = "white";
-        HEADER.style.backgroundColor = "black";
-        MAIN.style.backgroundColor = "dimgray";
-        FOOTER.style.backgroundColor = "gray";
-    }
-    else {
-        console.log("ERROR: Question's header, main, footer, and text apparently do not exist.");
-    }
-}
-function setColorSchemeToBlud() {
-    if (MAIN_MENU && MAIN_MENU_TITLE && MAIN_MENU_SUBTITLE &&
-        HEADER && MAIN && FOOTER && TEXT && COPYRIGHT_HEADER) {
-        MAIN_MENU.style.backgroundColor = "cornflowerblue";
-        MAIN_MENU_TITLE.style.color = "black";
-        MAIN_MENU_SUBTITLE.style.color = "black";
-        TEXT.style.color = "black";
-        COPYRIGHT_HEADER.style.color = "black";
-        HEADER.style.backgroundColor = "cornflowerblue";
-        MAIN.style.backgroundColor = "dodgerblue";
-        FOOTER.style.backgroundColor = "royalblue";
-    }
-    else {
-        console.log("ERROR: Question's header, main, footer, and text apparently do not exist.");
-    }
-}
-function setColorSchemeToBrevipartyon() {
-    if (MAIN_MENU && MAIN_MENU_TITLE && MAIN_MENU_SUBTITLE &&
-        HEADER && MAIN && FOOTER && TEXT && COPYRIGHT_HEADER) {
-        MAIN_MENU.style.backgroundColor = "hotpink";
-        MAIN_MENU_TITLE.style.color = "black";
-        MAIN_MENU_SUBTITLE.style.color = "black";
-        TEXT.style.color = "black";
-        COPYRIGHT_HEADER.style.color = "black";
-        HEADER.style.backgroundColor = "hotpink";
-        MAIN.style.backgroundColor = "lime";
-        FOOTER.style.backgroundColor = "gold";
-    }
-    else {
-        console.log("ERROR: Question's header, main, footer, and text apparently do not exist.");
-    }
+function finishQuiz() {
+    GAME_MENU.style.display = "none";
+    END_RESULTS.style.display = "flex";
+    SCORE_ACQUIRED.textContent = score.toString();
+    SCORE_MAXIMUM.textContent = maxScore.toString();
+    PERCENTAGE.textContent = ((score / maxScore) * 100).toString();
 }
 const PRELOADED_IMAGES = [];
 function preloadImages() {
@@ -180,59 +145,280 @@ function preloadImages() {
         }
     });
 }
-function pickRandomUliceThatIsYetToBeIterated() {
-    if (TO_BE_ITERATED.length <= 0) {
-        finishQuiz();
+function setColorScheme(colorScheme) {
+    if (colorScheme == "tricolor") {
+        MAIN_MENU.style.backgroundColor = "white";
+        MAIN_MENU_CONTAINER.style.backgroundColor = "white";
+        MAIN_MENU_TITLE.style.color = "black";
+        MAIN_MENU_SUBTITLE.style.color = "black";
+        COLORSCHEME_SETTINGS.style.backgroundColor = "white";
+        CHANGELOG.style.backgroundColor = "white";
+        START_BUTTON.style.backgroundColor = "red";
+        COLORSCHEME_BUTTON.style.backgroundColor = "limegreen";
+        CHANGELOG_BUTTON.style.backgroundColor = "blue";
+        TRICOLOR_TITLE.style.color = "black";
+        TRIUMVIRATE_TITLE.style.color = "black";
+        LIGHT_TITLE.style.color = "black";
+        DARK_TITLE.style.color = "black";
+        BLUD_TITLE.style.color = "black";
+        HEADER.style.backgroundColor = "red";
+        QUESTION_TEXT.style.color = "black";
+        COPYRIGHT.style.color = "black";
+        MAIN.style.backgroundColor = "limegreen";
+        FOOTER.style.backgroundColor = "blue";
+        END_RESULTS.style.backgroundColor = "white";
+        END_TITLE.style.color = "black";
+        END_SUBTITLE.style.color = "black";
+        END_LETITLE.style.color = "black";
+        SCORE.style.color = "black";
+        PERCENT.style.color = "black";
     }
-    let roll = Math.floor(Math.random() * TO_BE_ITERATED.length);
-    currentQuestion = TO_BE_ITERATED[roll];
-    currentQuestionOrdinal += 1;
-    TO_BE_ITERATED.splice(roll, 1);
-    return currentQuestion;
-}
-function displayQuestion(question) {
-    if (question && TEXT && IMAGE && SUBMIT_BUTTON) {
-        TEXT.textContent = currentQuestionOrdinal + ". " + question.text;
-        if (!question.imagePath) {
-            TEXT.textContent = "ERROR: Could not load the image. The current question's imagepath is probably null or undefined.";
-        }
-        else {
-            if (question.imagePath == "images/na_olmovci.png" || question.imagePath == "images/f_s_tumy.png" || question.imagePath == "images/kratka.png") {
-                DISPATCHER16.style.display = "inline";
-                DISPATCHER16.style.filter = "grayscale(100%)";
-            }
-            else if (question.imagePath == "images/karla_dvoracka.png" || question.imagePath == "images/detmarovicka.png" || question.imagePath == "images/adamusova_orlova.png") {
-                DISPATCHER16.style.display = "inline";
-                DISPATCHER16.style.filter = "grayscale(0%)";
-            }
-            else {
-                DISPATCHER16.style.display = "none";
-            }
-            IMAGE.src = question.imagePath;
-        }
+    else if (colorScheme == "triumvirate") {
+        MAIN_MENU.style.backgroundColor = "antiquewhite";
+        MAIN_MENU_CONTAINER.style.backgroundColor = "white";
+        MAIN_MENU_TITLE.style.color = "black";
+        MAIN_MENU_SUBTITLE.style.color = "black";
+        COLORSCHEME_SETTINGS.style.backgroundColor = "antiquewhite";
+        CHANGELOG.style.backgroundColor = "white";
+        START_BUTTON.style.backgroundColor = "antiquewhite";
+        COLORSCHEME_BUTTON.style.backgroundColor = "bisque";
+        CHANGELOG_BUTTON.style.backgroundColor = "wheat";
+        TRICOLOR_TITLE.style.color = "black";
+        TRIUMVIRATE_TITLE.style.color = "black";
+        LIGHT_TITLE.style.color = "black";
+        DARK_TITLE.style.color = "black";
+        BLUD_TITLE.style.color = "black";
+        HEADER.style.backgroundColor = "antiquewhite";
+        QUESTION_TEXT.style.color = "black";
+        COPYRIGHT.style.color = "black";
+        MAIN.style.backgroundColor = "bisque";
+        FOOTER.style.backgroundColor = "wheat";
+        END_RESULTS.style.backgroundColor = "white";
+        END_TITLE.style.color = "black";
+        END_SUBTITLE.style.color = "black";
+        END_LETITLE.style.color = "black";
+        SCORE.style.color = "black";
+        PERCENT.style.color = "black";
     }
-}
-function submitAnswer() {
-    if (currentQuestion.answers.includes(INPUT.value.toLowerCase())) {
-        SUBMIT_BUTTON.style.background = "green";
-        score += 1;
-        console.log("Good job! Correct answer! Score plus one! Current score: " + score);
-        ITERATED.push(currentQuestion);
-        displayQuestion(pickRandomUliceThatIsYetToBeIterated());
+    else if (colorScheme == "light") {
+        MAIN_MENU.style.backgroundColor = "white";
+        MAIN_MENU_CONTAINER.style.backgroundColor = "white";
+        MAIN_MENU_TITLE.style.color = "black";
+        MAIN_MENU_SUBTITLE.style.color = "black";
+        COLORSCHEME_SETTINGS.style.backgroundColor = "white";
+        CHANGELOG.style.backgroundColor = "white";
+        START_BUTTON.style.backgroundColor = "whitesmoke";
+        COLORSCHEME_BUTTON.style.backgroundColor = "whitesmoke";
+        CHANGELOG_BUTTON.style.backgroundColor = "whitesmoke";
+        TRICOLOR_TITLE.style.color = "black";
+        TRIUMVIRATE_TITLE.style.color = "black";
+        LIGHT_TITLE.style.color = "black";
+        DARK_TITLE.style.color = "black";
+        BLUD_TITLE.style.color = "black";
+        HEADER.style.backgroundColor = "whitesmoke";
+        QUESTION_TEXT.style.color = "black";
+        COPYRIGHT.style.color = "black";
+        MAIN.style.backgroundColor = "white";
+        FOOTER.style.backgroundColor = "whitesmoke";
+        END_RESULTS.style.backgroundColor = "white";
+        END_TITLE.style.color = "black";
+        END_SUBTITLE.style.color = "black";
+        END_LETITLE.style.color = "black";
+        SCORE.style.color = "black";
+        PERCENT.style.color = "black";
+    }
+    else if (colorScheme == "dark") {
+        MAIN_MENU.style.backgroundColor = "black";
+        MAIN_MENU_CONTAINER.style.backgroundColor = "black";
+        MAIN_MENU_TITLE.style.color = "white";
+        MAIN_MENU_SUBTITLE.style.color = "white";
+        COLORSCHEME_SETTINGS.style.backgroundColor = "black";
+        CHANGELOG.style.backgroundColor = "black";
+        START_BUTTON.style.backgroundColor = "dimgray";
+        COLORSCHEME_BUTTON.style.backgroundColor = "dimgray";
+        CHANGELOG_BUTTON.style.backgroundColor = "dimgray";
+        TRICOLOR_TITLE.style.color = "white";
+        TRIUMVIRATE_TITLE.style.color = "white";
+        LIGHT_TITLE.style.color = "white";
+        DARK_TITLE.style.color = "white";
+        BLUD_TITLE.style.color = "white";
+        HEADER.style.backgroundColor = "black";
+        QUESTION_TEXT.style.color = "white";
+        COPYRIGHT.style.color = "white";
+        MAIN.style.backgroundColor = "dimgray";
+        FOOTER.style.backgroundColor = "gray";
+        END_RESULTS.style.backgroundColor = "black";
+        END_TITLE.style.color = "white";
+        END_SUBTITLE.style.color = "white";
+        END_LETITLE.style.color = "white";
+        SCORE.style.color = "white";
+        PERCENT.style.color = "white";
+    }
+    else if (colorScheme == "blud") {
+        MAIN_MENU.style.backgroundColor = "cornflowerblue";
+        MAIN_MENU_CONTAINER.style.backgroundColor = "white";
+        MAIN_MENU_TITLE.style.color = "black";
+        MAIN_MENU_SUBTITLE.style.color = "black";
+        COLORSCHEME_SETTINGS.style.backgroundColor = "cornflowerblue";
+        CHANGELOG.style.backgroundColor = "white";
+        START_BUTTON.style.backgroundColor = "cornflowerblue";
+        COLORSCHEME_BUTTON.style.backgroundColor = "dodgerblue";
+        CHANGELOG_BUTTON.style.backgroundColor = "royalblue";
+        TRICOLOR_TITLE.style.color = "black";
+        TRIUMVIRATE_TITLE.style.color = "black";
+        LIGHT_TITLE.style.color = "black";
+        DARK_TITLE.style.color = "black";
+        BLUD_TITLE.style.color = "black";
+        HEADER.style.backgroundColor = "cornflowerblue";
+        QUESTION_TEXT.style.color = "black";
+        COPYRIGHT.style.color = "black";
+        MAIN.style.backgroundColor = "dodgerblue";
+        FOOTER.style.backgroundColor = "royalblue";
+        END_RESULTS.style.backgroundColor = "white";
+        END_TITLE.style.color = "black";
+        END_SUBTITLE.style.color = "black";
+        END_LETITLE.style.color = "black";
+        SCORE.style.color = "black";
+        PERCENT.style.color = "black";
+    }
+    else if (colorScheme == "brevipartyon") {
+        MAIN_MENU.style.backgroundColor = "hotpink";
+        MAIN_MENU_CONTAINER.style.backgroundColor = "white";
+        MAIN_MENU_TITLE.style.color = "black";
+        MAIN_MENU_SUBTITLE.style.color = "black";
+        COLORSCHEME_SETTINGS.style.backgroundColor = "hotpink";
+        CHANGELOG.style.backgroundColor = "white";
+        START_BUTTON.style.backgroundColor = "hotpink";
+        COLORSCHEME_BUTTON.style.backgroundColor = "lime";
+        CHANGELOG_BUTTON.style.backgroundColor = "gold";
+        TRICOLOR_TITLE.style.color = "black";
+        TRIUMVIRATE_TITLE.style.color = "black";
+        LIGHT_TITLE.style.color = "black";
+        DARK_TITLE.style.color = "black";
+        BLUD_TITLE.style.color = "black";
+        HEADER.style.backgroundColor = "hotpink";
+        QUESTION_TEXT.style.color = "black";
+        COPYRIGHT.style.color = "black";
+        MAIN.style.backgroundColor = "lime";
+        FOOTER.style.backgroundColor = "gold";
+        END_RESULTS.style.backgroundColor = "white";
+        END_TITLE.style.color = "black";
+        END_SUBTITLE.style.color = "black";
+        END_LETITLE.style.color = "black";
+        SCORE.style.color = "black";
+        PERCENT.style.color = "black";
+    }
+    else if (colorScheme == "follicupartyon") {
+        MAIN_MENU.style.backgroundColor = "gold";
+        MAIN_MENU_CONTAINER.style.backgroundColor = "white";
+        MAIN_MENU_TITLE.style.color = "black";
+        MAIN_MENU_SUBTITLE.style.color = "black";
+        COLORSCHEME_SETTINGS.style.backgroundColor = "gold";
+        CHANGELOG.style.backgroundColor = "white";
+        START_BUTTON.style.backgroundColor = "gold";
+        COLORSCHEME_BUTTON.style.backgroundColor = "goldenrod";
+        CHANGELOG_BUTTON.style.backgroundColor = "limegreen";
+        TRICOLOR_TITLE.style.color = "black";
+        TRIUMVIRATE_TITLE.style.color = "black";
+        LIGHT_TITLE.style.color = "black";
+        DARK_TITLE.style.color = "black";
+        BLUD_TITLE.style.color = "black";
+        HEADER.style.backgroundColor = "gold";
+        QUESTION_TEXT.style.color = "black";
+        COPYRIGHT.style.color = "black";
+        MAIN.style.backgroundColor = "goldenrod";
+        FOOTER.style.backgroundColor = "limegreen";
+        END_RESULTS.style.backgroundColor = "white";
+        END_TITLE.style.color = "black";
+        END_SUBTITLE.style.color = "black";
+        END_LETITLE.style.color = "black";
+        SCORE.style.color = "black";
+        PERCENT.style.color = "black";
+    }
+    else if (colorScheme == "modernita") {
+        MAIN_MENU.style.backgroundColor = "crimson";
+        MAIN_MENU_CONTAINER.style.backgroundColor = "white";
+        MAIN_MENU_TITLE.style.color = "black";
+        MAIN_MENU_SUBTITLE.style.color = "black";
+        COLORSCHEME_SETTINGS.style.backgroundColor = "crimson";
+        CHANGELOG.style.backgroundColor = "white";
+        START_BUTTON.style.backgroundColor = "crimson";
+        COLORSCHEME_BUTTON.style.backgroundColor = "lime";
+        CHANGELOG_BUTTON.style.backgroundColor = "cyan";
+        TRICOLOR_TITLE.style.color = "black";
+        TRIUMVIRATE_TITLE.style.color = "black";
+        LIGHT_TITLE.style.color = "black";
+        DARK_TITLE.style.color = "black";
+        BLUD_TITLE.style.color = "black";
+        HEADER.style.backgroundColor = "crimson";
+        QUESTION_TEXT.style.color = "black";
+        COPYRIGHT.style.color = "black";
+        MAIN.style.backgroundColor = "lime";
+        FOOTER.style.backgroundColor = "cyan";
+        END_RESULTS.style.backgroundColor = "white";
+        END_TITLE.style.color = "black";
+        END_SUBTITLE.style.color = "black";
+        END_LETITLE.style.color = "black";
+        SCORE.style.color = "black";
+        PERCENT.style.color = "black";
+    }
+    else if (colorScheme == "archeita") {
+        MAIN_MENU.style.backgroundColor = "darkred";
+        MAIN_MENU_CONTAINER.style.backgroundColor = "white";
+        MAIN_MENU_TITLE.style.color = "black";
+        MAIN_MENU_SUBTITLE.style.color = "black";
+        COLORSCHEME_SETTINGS.style.backgroundColor = "darkred";
+        CHANGELOG.style.backgroundColor = "white";
+        START_BUTTON.style.backgroundColor = "darkred";
+        COLORSCHEME_BUTTON.style.backgroundColor = "green";
+        CHANGELOG_BUTTON.style.backgroundColor = "darkblue";
+        TRICOLOR_TITLE.style.color = "black";
+        TRIUMVIRATE_TITLE.style.color = "black";
+        LIGHT_TITLE.style.color = "black";
+        DARK_TITLE.style.color = "black";
+        BLUD_TITLE.style.color = "black";
+        HEADER.style.backgroundColor = "darkred";
+        QUESTION_TEXT.style.color = "black";
+        COPYRIGHT.style.color = "black";
+        MAIN.style.backgroundColor = "green";
+        FOOTER.style.backgroundColor = "darkblue";
+        END_RESULTS.style.backgroundColor = "white";
+        END_TITLE.style.color = "black";
+        END_SUBTITLE.style.color = "black";
+        END_LETITLE.style.color = "black";
+        SCORE.style.color = "black";
+        PERCENT.style.color = "black";
+    }
+    else if (colorScheme == "teatria") {
+        MAIN_MENU.style.backgroundColor = "firebrick";
+        MAIN_MENU_CONTAINER.style.backgroundColor = "white";
+        MAIN_MENU_TITLE.style.color = "black";
+        MAIN_MENU_SUBTITLE.style.color = "black";
+        COLORSCHEME_SETTINGS.style.backgroundColor = "firebrick";
+        CHANGELOG.style.backgroundColor = "white";
+        START_BUTTON.style.backgroundColor = "firebrick";
+        COLORSCHEME_BUTTON.style.backgroundColor = "forestgreen";
+        CHANGELOG_BUTTON.style.backgroundColor = "dodgerblue";
+        TRICOLOR_TITLE.style.color = "black";
+        TRIUMVIRATE_TITLE.style.color = "black";
+        LIGHT_TITLE.style.color = "black";
+        DARK_TITLE.style.color = "black";
+        BLUD_TITLE.style.color = "black";
+        HEADER.style.backgroundColor = "firebrick";
+        QUESTION_TEXT.style.color = "black";
+        COPYRIGHT.style.color = "black";
+        MAIN.style.backgroundColor = "forestgreen";
+        FOOTER.style.backgroundColor = "dodgerblue";
+        END_RESULTS.style.backgroundColor = "white";
+        END_TITLE.style.color = "black";
+        END_SUBTITLE.style.color = "black";
+        END_LETITLE.style.color = "black";
+        SCORE.style.color = "black";
+        PERCENT.style.color = "black";
     }
     else {
-        SUBMIT_BUTTON.style.background = "red";
-        console.log("Wrong! Incorrect answer! No new score added! Current score: " + score);
-        ITERATED.push(currentQuestion);
-        displayQuestion(pickRandomUliceThatIsYetToBeIterated());
+        console.log("ERROR: String argument in setColorScheme(string) method not valid.");
     }
-}
-function finishQuiz() {
-    QUESTION.style.display = "none";
-    END_RESULTS.style.display = "flex";
-    SCORE_ACQUIRED.textContent = score.toString();
-    SCORE_MAXIMUM.textContent = maxScore.toString();
-    PERCENTAGE.textContent = ((score / maxScore) * 100).toString();
 }
 //-----------------------------------------------------------------------------------
 class Question {
@@ -694,7 +880,7 @@ const PODEBRADOVA = new Question("Co je tohle za dlouou ulici v Ostravě?", "ima
     "poděbradova", "podebradova"
 ]);
 TO_BE_ITERATED.push(PODEBRADOVA);
-// 6.12.2026 - 1.11 ?????
+// 6.12.2026 - 1.11 "Hearts"
 // I
 // V
 const MLADEZNICKA = new Question("Ulícium v Havířově?", "images/mladeznicka.png", ["mladeznicka", "mladeznická", "mladežnická", "mládeznicka", "mládežnicka", "mládežnická"]);
@@ -712,6 +898,13 @@ const V_ZATISI_HAVIROV = new Question("Ulce v Havířově?", "images/v_zatisi_ha
     "v zatiší", "v zatiši", "v zátisí"
 ]);
 TO_BE_ITERATED.push(V_ZATISI_HAVIROV);
+// 11.12.2026 - 1.12 ?????
+// I
+// V
+const V_ZIMNEM_DOLE = new Question("Ulícium v Orlové-Městě?", "images/v_zimnem_dole.png", ["v zimném dole", "v zimnem dole"]);
+TO_BE_ITERATED.push(V_ZIMNEM_DOLE);
+const K_HOLOTOVCI = new Question("Ulicejská v Orlové-Městě?", "images/k_holotovci.png", ["k holotovci"]);
+TO_BE_ITERATED.push(K_HOLOTOVCI);
 //----------------------------------------------
 preloadImages();
 const maxScore = TO_BE_ITERATED.length;
@@ -720,7 +913,28 @@ console.log("Max score constant: " + maxScore);
 const ITERATED = [];
 //***********************************************************/
 const BUNCH_OF_DASHES = "-------------------------------------------------------------------------------------------------------";
-const VERSION_1_11 = `
+const VERSION_1_12 = `
+Verze 1.12 "Kolonie" - pondělí 14.12.2026
+
+    - vývoj začal 2.12.2026
+    - Novinky:
+        - Přidal jsem 2 ulice ze staré Orlové:
+            - V Zimném dole
+            - K Holotovci
+        - Přidal jsem barevná schémata:
+            - Folikupartyon (Namestys 1.6)
+            - Modernita, Archeita, Čajotria (Parkosad 1.5)
+    - Změny:
+        - Přidal jsem 15 uvítacích hlášek. V předchozí verzi jich bylo jen 14, nyní jich je 29!
+            - Seznam nových hlášek:
+                - V Zimném dole; K Holotovci; Orlová; Stará Orlová;    Orlová-Město; 
+                    Město; Staré Město; Orlová,Město,škola; Balaton; Zimný důl; 
+                    Orlová,Město,Zimný důl; smuteční síň; Orlová,Město,hřbitov;
+                    Orlová,Město,smuteční síň; Orlová,Město,kolonie 
+        - Přepracoval jsem celý layout v nastavení barevných schémat
+`;
+const VERSION_1_11 = BUNCH_OF_DASHES + `
+
 Verze 1.11 "Hearts"
     - vývoj začal na konci listopadu 2026
     - Novinky:
@@ -892,7 +1106,8 @@ Verze 1.0 "Release" - sobota 24.10.2026
     - Grafické schémata trikolóra, triumvirát, světlo, temno
     - Prostor na chyby = jiné platné zápisy a malé gramatické chyby se počítají
 ` + BUNCH_OF_DASHES;
-const LOG = VERSION_1_11 + "\n" +
+const LOG = VERSION_1_12 + "\n" +
+    VERSION_1_11 + "\n" +
     VERSION_1_10 + "\n" +
     VERSION_1_9 + "\n" +
     VERSION_1_8 + "\n" +
@@ -910,11 +1125,8 @@ UPDATELOG_TEXT.textContent = LOG;
 // I
 // V
 function pickRandomSplashText() {
-    console.log("Possible splash texts: " + SPLASH_TEXTS.size);
     let roll = Math.floor(Math.random() * SPLASH_TEXTS.size);
-    console.log("Splash text picked at index: " + roll);
     for (const text of SPLASH_TEXTS) {
-        console.log("Current text: " + text + " ; Roll: " + roll);
         if (roll === 0) {
             currentSplashText = text;
             break;
@@ -923,12 +1135,22 @@ function pickRandomSplashText() {
             roll--;
         }
     }
+    if (currentSplashText.length >= 20) {
+        NOTE.style.rotate = "-20deg";
+    }
     NOTE.textContent = currentSplashText;
 }
 const SPLASH_TEXTS = new Set([
+    // 1.11 "Hearts" - 14
     "Ahoj", "Čau", "Čus", "Čauky", "Zdravím", "Zdar", "Ahojky", "Ahojdá",
-    "Pozdravení", "Nazdar", "Na zdraví", "Dobrý den", "Hezký den", "Zdravíčko"
+    "Pozdravení", "Nazdar", "Na zdraví", "Dobrý den", "Hezký den", "Zdravíčko",
+    // 1.12 "???????" - 14 + 15 = 29
+    "V Zimném dole", "K Holotovci", "Orlová", "Stará Orlová", "Orlová-Město",
+    "Město", "Staré Město", "Orlová,Město,škola", "Balaton", "Zimný důl",
+    "Orlová,Město,Zimný důl", "smuteční síň", "Orlová,Město,hřbitov",
+    "Orlová,Město,smuteční síň", "Orlová,Město,kolonie"
 ]);
 pickRandomSplashText();
+console.log("Počet uvítacích hlášek: " + SPLASH_TEXTS.size);
 console.log(currentSplashText);
 export {};
